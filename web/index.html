@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brainary · 工作记忆测试平台</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><aside><div class="brand"><i aria-hidden="true">B</i>Brainary</div>
+<div class="workspace">工作记忆测试平台</div>
+<nav aria-label="工作区"><a href="#cases">用例工作台</a><a href="#runs">运行记录</a><a href="#environment">运行环境</a></nav>
+<div class="local"><b>本地工作区</b><span>Windows · TypeScript SDK</span></div></aside>
+<main><header><span>Brainary 工作区</span><span class="slash">/</span><b id="crumb">用例工作台</b></header>
+<div id="notice" role="status"></div><div id="content" aria-live="off"><h1>正在连接测试平台…</h1></div></main>
+<dialog id="case-dialog" aria-labelledby="case-dialog-title">
+<form id="case-form">
+<div class="bar"><h2 id="case-dialog-title">添加用例</h2><button type="button" data-close="case-dialog" aria-label="关闭添加用例">关闭</button></div>
+<p class="fine">保存后即可运行。对话用例会真实调用当前配置的模型。</p>
+<div id="case-error" class="form-error" role="alert" tabindex="-1" hidden></div>
+<label class="field" for="case-name">用例名称<input id="case-name" name="name" required maxlength="80" autocomplete="off"></label>
+<label class="field" for="case-type">测试类型<select id="case-type" name="scenario">
+<option value="conversation">自定义多轮对话 · 调用模型</option>
+<option value="memory_crud">工作记忆读写 · 不调用模型</option>
+<option value="memory_snapshot">工作记忆历史快照 · 不调用模型</option>
+</select></label>
+<label class="field" for="case-goal">用例说明（可选）<input id="case-goal" name="goal" maxlength="500"></label>
+<fieldset id="conversation-fields"><legend>对话步骤与预期结果</legend>
+<label class="field" for="case-turns">对话内容<textarea id="case-turns" name="turns" rows="5" required maxlength="20000" aria-describedby="turns-help"></textarea></label>
+<p id="turns-help" class="fine">每行一轮，按顺序发送到同一会话，最多 20 轮。只判断最后一轮回复。</p>
+<label class="field" for="case-match">判断方式<select id="case-match" name="match"><option value="exact">完全一致（忽略首尾空白）</option><option value="contains">包含指定文本</option></select></label>
+<label class="field" for="case-expected">预期回答<textarea id="case-expected" name="expected" rows="2" required maxlength="2000"></textarea></label>
+<p class="fine">文本匹配区分大小写，不进行语义评分。未符合预期时，该用例会标为测试失败。</p>
+</fieldset>
+<fieldset id="memory-fields" hidden disabled><legend>工作记忆数据</legend>
+<p id="memory-help" class="fine">按固定流程注册数据结构、写入初始值、更新、读取并删除。</p>
+<label class="field" for="case-initial">初始值<input id="case-initial" name="initial" required maxlength="1000"></label>
+<label class="field" for="case-updated">更新值<input id="case-updated" name="updated" required maxlength="1000"></label>
+<p class="fine">两个值须不同；每次测试使用独立的工作记忆。</p>
+</fieldset>
+<div class="dialog-actions"><button type="button" data-close="case-dialog">取消</button><button class="primary" id="case-save" type="submit">保存用例</button></div>
+</form></dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-title">
+<h2 id="delete-title">删除用例</h2><p id="delete-name"></p>
+<p class="fine">用例将从列表移除，可在“已删除用例”中恢复。历史报告和已启动的任务保留。</p>
+<div id="delete-error" class="form-error" role="alert" tabindex="-1" hidden></div>
+<div class="dialog-actions"><button type="button" data-close="delete-dialog">取消</button><button id="confirm-delete" class="danger">删除用例</button></div>
+</dialog>
+</body></html>

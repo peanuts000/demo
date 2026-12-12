@@ -1,0 +1,17 @@
+.venv/
+.npm-cache/
+__pycache__/
+.pytest_cache/
+reports/
+ts/node_modules/
+ts/vendor/
+ts/*.tgz
+ts/dist/
+.runtime-check/
+.validation/
+cases.json
+cases.tmp
+.env
+.env.*
+!.env.example
+.brainary/
