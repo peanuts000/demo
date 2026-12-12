@@ -25,10 +25,10 @@
 
 ### 1. 获取项目并进入仓库根目录
 
-将下面的地址替换为本项目实际的 GitHub 仓库地址。这里假设仓库根目录直接包含 `dashboard.py`、`README.md` 和 `ts/`，即以本项目原 `demo` 文件夹的内容作为仓库内容。
+克隆本项目后，仓库根目录直接包含 `dashboard.py`、`README.md` 和 `ts/`：
 
 ```powershell
-git clone https://github.com/YOUR_ACCOUNT/YOUR_REPOSITORY.git brainary-test-platform
+git clone https://github.com/peanuts000/demo.git brainary-test-platform
 Set-Location .\brainary-test-platform
 ```
 
@@ -262,7 +262,7 @@ Python 测试验证调度、用例管理及评分逻辑；TS 测试会先构建�
 | `cases.json` | 本地自定义用例及删除状态；按需备份或分享 |
 | `reports/` | 本地运行结果，不随源码分发 |
 
-发布时以此目录为仓库根目录，提交源码、网页资源、测试、构建配置、启动脚本、README 和 `.gitignore`。修改本 README 中的 clone 示例为实际仓库地址，并向使用者说明如何获取匹配版本的 Brainary 发行包。
+发布时以此目录为仓库根目录，提交源码、网页资源、测试、构建配置、启动脚本、README 和 `.gitignore`，并向使用者说明如何获取匹配版本的 Brainary 发行包。若 fork 后使用其他仓库地址，请同步修改上面的 clone 示例。
 
 已有 `.gitignore` 会排除 `.venv/`、`ts/node_modules/`、`ts/dist/`、`reports/`、验证缓存、`cases.json`、`.env` 类本地配置和 `.brainary/`。新 clone 使用默认内置用例；本地用例仍保留在自己的电脑上。如需分享自定义用例，请先检查内容，再单独导出或有意纳入版本控制。不要把用户目录中的 Brainary 配置、认证文件、模型密钥或会话日志复制进仓库。模型输入和输出可能包含自己的测试数据，报告按需单独分享。
 
